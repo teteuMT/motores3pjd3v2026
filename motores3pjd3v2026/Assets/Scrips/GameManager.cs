@@ -72,7 +72,6 @@ public class GameManager : MonoBehaviour
         {
             if (scene.name == GameplaySceneName)
             {
-                LoadGuiScene(GuiSceneName);
             }
             else if (scene.name == RobotArenaSceneName)
             {
@@ -105,7 +104,7 @@ public class GameManager : MonoBehaviour
                 ChangeState(GameState.Splash);
                 break;
 
-            case "MenuPrincipal":
+            case "Menuprincipal":   
                 ChangeState(GameState.MenuPrincipal);
                 break;
 
@@ -171,7 +170,17 @@ public class GameManager : MonoBehaviour
     private void ChangeState(GameState newState)
     {
         currentState = newState;
-
         Debug.Log("[GameManager] Estado atual: " + currentState);
+
+        ApplyCursorForState(newState);
     }
-}
+
+    private void ApplyCursorForState(GameState state)
+    {
+        bool gameplay = state == GameState.Gameplay;
+
+        Cursor.lockState = gameplay ? CursorLockMode.Locked : CursorLockMode.None;
+        Cursor.visible = !gameplay;
+        Time.timeScale = 1f;
+    }
+}    
