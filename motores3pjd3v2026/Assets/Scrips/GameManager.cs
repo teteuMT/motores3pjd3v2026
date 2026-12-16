@@ -33,6 +33,12 @@ public class GameManager : MonoBehaviour
     private const string RobotGuiSceneName = "GUI_Arena";
     private const string RobotVictorySceneName = "Vitoria";
 
+    // Jogo de plataforma
+    private const string PlatformMenuSceneName = "MenuInicial";
+    private const string PlatformLevel1SceneName = "Fase1";
+    private const string PlatformLevel2SceneName = "Fase2";
+    private const string PlatformGuiSceneName = "GUI_Plataforma";
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -76,6 +82,10 @@ public class GameManager : MonoBehaviour
             else if (scene.name == RobotArenaSceneName)
             {
                 LoadGuiScene(RobotGuiSceneName);
+            }
+            else if (scene.name == PlatformLevel1SceneName || scene.name == PlatformLevel2SceneName)
+            {
+                LoadGuiScene(PlatformGuiSceneName);
             }
         }
     }
@@ -127,6 +137,19 @@ public class GameManager : MonoBehaviour
 
             case RobotVictorySceneName:
                 ChangeState(GameState.Vitoria);
+                break;
+
+            case PlatformMenuSceneName:
+                ChangeState(GameState.MenuPrincipal);
+                break;
+
+            case PlatformLevel1SceneName:
+            case PlatformLevel2SceneName:
+                ChangeState(GameState.Gameplay);
+                break;
+
+            case PlatformGuiSceneName:
+                // Cena de interface aditiva: mantém o estado da fase.
                 break;
 
             default:

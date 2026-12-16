@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38cf6143f2f7452987bf83513e907856, type: 3}
+  m_Name: PlataformaConfig
+  m_EditorClassIdentifier: 
+  levelScenes:
+  - Fase1
+  - Fase2
+  levelNames:
+  - "Fase 1 - Pradaria"
+  - "Fase 2 - Ru\u00EDnas Lunares"
+  menuScene: MenuInicial
+  guiScene: GUI_Plataforma
+  bulletPrefab: {fileID: 7100000000000000001, guid: 9045201ce3fa40668452238270fdf176, type: 3}
+  shootRange: 16
+  fireInterval: 0.15
+  bulletSpeed: 22
+  bulletLifetime: 3
+  poolDefaultCapacity: 20
+  poolMaxSize: 100
+  fallY: -8

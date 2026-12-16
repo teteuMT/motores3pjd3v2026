@@ -460,7 +460,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransitionController
   autoLoadNextScene: 1
-  nextSceneName: MenuPrincipal
+  nextSceneName: MenuInicial
   secondsToWait: 2
 --- !u!4 &961067735
 Transform:
